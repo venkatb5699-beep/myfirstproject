@@ -9,32 +9,53 @@ import {
 } from '../data/site'
 
 export function Home() {
-  const heroImage = galleryItems.find((g) => g.id === 'bliss-by-jyothi')?.src
-    ?? galleryItems[0]?.src
+  const collageIds = [
+    'bliss-by-jyothi',
+    'img-1979',
+    'img-6035',
+    'img-6641',
+    'img-4224',
+    'img-5236',
+    'a76ef204-fed3-4617-891b-184ce3e2e9d1',
+    'img-7445',
+  ]
+  const collage = collageIds
+    .map((id) => galleryItems.find((g) => g.id === id))
+    .filter(Boolean)
+    .concat(galleryItems)
+    .filter((item, index, arr) => item && arr.findIndex((x) => x?.id === item.id) === index)
+    .slice(0, 8) as typeof galleryItems
+
   const featured = galleryItems.filter((g) => g.kind === 'setup').slice(0, 8)
   const hamperPreview = galleryItems.filter((g) => g.kind === 'hamper').slice(0, 4)
 
   return (
     <>
-      <section
-        className="hero"
-        style={{ ['--hero-image' as string]: `url('${heroImage}')` }}
-      >
-        <div className="hero-media" aria-hidden />
+      <section className="hero">
+        <div className="hero-collage" aria-hidden>
+          {collage.map((item, index) => (
+            <figure key={item.id} className={`hero-collage-cell cell-${index + 1}`}>
+              <img src={item.src} alt="" />
+            </figure>
+          ))}
+        </div>
+        <div className="hero-veil" aria-hidden />
         <div className="hero-copy">
-          <span className="eyebrow">Singapore balloon artistry</span>
-          <h1>Dreamydecors and hampers</h1>
-          <p>
-            Custom balloon setups, soft backdrops and gift-ready hampers —
-            styled for birthdays, milestones and surprise moments.
-          </p>
-          <div className="cta-row">
-            <Link className="btn btn-primary" to="/gallery">
-              View gallery
-            </Link>
-            <a className="btn btn-soft" href={waLink()} target="_blank" rel="noreferrer">
-              WhatsApp to book
-            </a>
+          <div className="hero-panel">
+            <span className="eyebrow">Petal & Jade · Singapore</span>
+            <h1>Dreamydecors and hampers</h1>
+            <p>
+              Soft balloon setups, dreamy backdrops and gift-ready hampers —
+              made for birthdays, milestones and surprise celebrations.
+            </p>
+            <div className="cta-row">
+              <Link className="btn btn-primary" to="/gallery">
+                View gallery
+              </Link>
+              <a className="btn btn-outline" href={waLink()} target="_blank" rel="noreferrer">
+                WhatsApp to book
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -56,7 +77,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'rgba(183,199,179,0.18)' }}>
+      <section className="section" style={{ background: 'rgba(158,185,174,0.16)' }}>
         <div className="container">
           <div className="section-head">
             <h2>Browse by occasion</h2>
@@ -124,7 +145,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'rgba(243,210,201,0.28)' }}>
+      <section className="section" style={{ background: 'rgba(240,213,216,0.22)' }}>
         <div className="container">
           <div className="section-head">
             <h2>Sample videos</h2>

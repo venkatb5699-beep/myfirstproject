@@ -9,7 +9,7 @@ export function Header() {
   return (
     <>
       <div className="announce">
-        Custom balloon setups & hampers in Singapore · WhatsApp {brand.whatsappDisplay}
+        Petal & Jade celebrations in Singapore · WhatsApp {brand.whatsappDisplay}
       </div>
       <header className="header">
         <div className="container header-inner">
