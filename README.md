@@ -1,6 +1,6 @@
-# Luné Parade
+# Dreamydecors and hampers
 
-A product-listing / party-shop storefront inspired by Misty Daydream-style WooCommerce layouts.
+Portfolio + booking website for balloon setups and gift hampers in Singapore.
 
 ## Run
 
@@ -9,10 +9,22 @@ npm install
 npm run dev
 ```
 
-## Features
+Open the local URL Vite prints (usually `http://127.0.0.1:5173`).
 
-- Home with hero, featured categories, occasions rail, recent & popular products, FAQ
-- Shop with search + category/occasion filters
-- Product detail with variants, quantity, add to cart
-- Cart drawer + cart page (localStorage)
-- Welcome promo modal + WhatsApp FAB
+## Media conversion
+
+Source gallery:
+
+`H:\My Drive\sivajyothi_balloon_artistry_gallery`
+
+Convert HEIC/JPG/PNG (and MP4/MOV when ffmpeg is available):
+
+```bash
+python scripts/convert-media.py
+```
+
+Outputs land in `public/media/` and `src/data/mediaManifest.json`.
+
+## Contact
+
+WhatsApp: +65 8150 0921

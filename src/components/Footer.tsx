@@ -1,42 +1,43 @@
 import { Link } from 'react-router-dom'
+import { brand, waLink } from '../data/site'
 
 export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <div className="brand">Luné Parade</div>
-          <p style={{ marginTop: '0.85rem', maxWidth: '34ch' }}>
-            Premium party supplies, helium balloons, and personalised gifts —
-            delivered islandwide from our Singapore studio.
+          <div className="brand">
+            Dreamydecors
+            <span style={{ color: 'rgba(255,255,255,0.65)' }}>and hampers</span>
+          </div>
+          <p style={{ marginTop: '0.8rem', maxWidth: '34ch' }}>
+            Balloon artistry, dreamy party setups and thoughtful hampers crafted
+            for celebrations across Singapore.
           </p>
         </div>
         <div>
-          <h4>Shop</h4>
-          <Link to="/shop">All products</Link>
-          <Link to="/shop?category=helium-bouquets">Balloon bouquets</Link>
-          <Link to="/shop?occasion=birthday">Birthday</Link>
-          <Link to="/shop?occasion=wedding">Wedding</Link>
+          <h4>Explore</h4>
+          <Link to="/gallery">Gallery</Link>
+          <Link to="/videos">Sample videos</Link>
+          <Link to="/catalog">Catalog</Link>
+          <Link to="/services">Services</Link>
         </div>
         <div>
-          <h4>Help</h4>
-          <a href="#faq">FAQs</a>
-          <a href="mailto:hello@luneparade.sg">Email us</a>
-          <a href="https://wa.me/6580000000" target="_blank" rel="noreferrer">
-            WhatsApp
+          <h4>Plan</h4>
+          <Link to="/occasions">Occasions</Link>
+          <Link to="/about">About</Link>
+          <Link to="/book">Book / enquire</Link>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href={waLink()} target="_blank" rel="noreferrer">
+            WhatsApp {brand.whatsappDisplay}
           </a>
-        </div>
-        <div>
-          <h4>Visit</h4>
-          <p style={{ margin: 0 }}>
-            Studio pickup by appointment
-            <br />
-            Ang Mo Kio, Singapore
-          </p>
+          <p style={{ margin: '0.4rem 0 0' }}>{brand.location}</p>
         </div>
       </div>
       <div className="container footer-bottom">
-        © {new Date().getFullYear()} Luné Parade. Demo mirror storefront for learning.
+        © {new Date().getFullYear()} Dreamydecors and hampers.
       </div>
     </footer>
   )

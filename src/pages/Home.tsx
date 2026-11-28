@@ -1,30 +1,40 @@
 import { Link } from 'react-router-dom'
-import { categories, occasions, products } from '../data/products'
-import { ProductCard } from '../components/ProductCard'
+import {
+  catalog,
+  galleryItems,
+  occasions,
+  services,
+  videoItems,
+  waLink,
+} from '../data/site'
 
 export function Home() {
-  const recent = products.slice(0, 8)
-  const popular = [...products].sort((a, b) => b.price - a.price).slice(0, 4)
+  const heroImage = galleryItems.find((g) => g.id === 'bliss-by-jyothi')?.src
+    ?? galleryItems[0]?.src
+  const featured = galleryItems.filter((g) => g.kind === 'setup').slice(0, 8)
+  const hamperPreview = galleryItems.filter((g) => g.kind === 'hamper').slice(0, 4)
 
   return (
     <>
-      <section className="hero">
+      <section
+        className="hero"
+        style={{ ['--hero-image' as string]: `url('${heroImage}')` }}
+      >
         <div className="hero-media" aria-hidden />
-        <div className="hero-grain" aria-hidden />
         <div className="hero-copy">
-          <span className="eyebrow">Singapore party atelier</span>
-          <h1>LUNÉ PARADE</h1>
+          <span className="eyebrow">Singapore balloon artistry</span>
+          <h1>Dreamydecors and hampers</h1>
           <p>
-            Helium balloons, personalised gifts, and party décor that make the
-            night feel cinematic — delivered 7 days a week.
+            Custom balloon setups, soft backdrops and gift-ready hampers —
+            styled for birthdays, milestones and surprise moments.
           </p>
           <div className="cta-row">
-            <Link className="btn btn-primary" to="/shop">
-              Shop recent arrivals
+            <Link className="btn btn-primary" to="/gallery">
+              View gallery
             </Link>
-            <Link className="btn btn-ghost" to="/shop?category=helium-bouquets">
-              Browse balloons
-            </Link>
+            <a className="btn btn-soft" href={waLink()} target="_blank" rel="noreferrer">
+              WhatsApp to book
+            </a>
           </div>
         </div>
       </section>
@@ -32,135 +42,129 @@ export function Home() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>Featured product categories</h2>
-            <p>Not to be missed — our curated picks for parties that stay memorable.</p>
+            <h2>Recent setups</h2>
+            <p>Real celebrations styled by Dreamydecors — soft pastels to bold milestones.</p>
           </div>
-          <div className="category-grid">
-            {categories.map((cat) => (
-              <Link
-                key={cat.id}
-                to={`/shop?category=${cat.id}`}
-                className="category-tile"
-              >
-                <img src={cat.image} alt="" loading="lazy" />
-                <span>{cat.name}</span>
+          <div className="gallery-grid">
+            {featured.map((item) => (
+              <Link key={item.id} to="/gallery" className="tile">
+                <img src={item.thumb} alt={item.title} loading="lazy" />
+                <span>{item.title}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section" style={{ background: 'linear-gradient(180deg, transparent, rgba(207,227,236,0.35), transparent)' }}>
+      <section className="section" style={{ background: 'rgba(183,199,179,0.18)' }}>
         <div className="container">
           <div className="section-head">
-            <h2>Browse by occasions</h2>
-            <p>
-              Stylish party supplies, personalised balloons, and décor for birthdays,
-              weddings, baby showers, and special events.
-            </p>
+            <h2>Browse by occasion</h2>
+            <p>Tell us the celebration — we’ll match colours, balloons and hampers.</p>
           </div>
-          <div className="occasion-rail">
-            {occasions.map((o) => (
-              <Link key={o.id} to={`/shop?occasion=${o.id}`} className="occasion-card">
-                <img src={o.image} alt="" loading="lazy" />
-                <strong>{o.name}</strong>
+          <div className="occasion-grid">
+            {occasions.map((o) => {
+              const cover =
+                galleryItems.find((g) => g.occasion === o.id)?.thumb ??
+                galleryItems[0]?.thumb
+              return (
+                <Link key={o.id} to={`/occasions#${o.id}`} className="tile">
+                  <img src={cover} alt="" loading="lazy" />
+                  <strong>{o.name}</strong>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <h2>Services & packages</h2>
+            <p>Light catalog pricing to help you plan — final quotes via WhatsApp.</p>
+          </div>
+          <div className="service-grid">
+            {services.map((s) => (
+              <article key={s.id} className="service-card">
+                <div className="card-media">
+                  <img src={s.image} alt="" loading="lazy" />
+                </div>
+                <h3>{s.name}</h3>
+                <p>{s.summary}</p>
+                <div className="price">From ${s.priceFrom}</div>
+              </article>
+            ))}
+          </div>
+          <div className="cta-row" style={{ marginTop: '1.25rem' }}>
+            <Link className="btn btn-outline" to="/services">
+              See all services
+            </Link>
+            <Link className="btn btn-primary" to="/catalog">
+              Browse catalog
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <h2>Hampers & gifting</h2>
+            <p>Bubble balloons, florals and chocolates — ready for surprise deliveries.</p>
+          </div>
+          <div className="gallery-grid">
+            {hamperPreview.map((item) => (
+              <Link key={item.id} to="/catalog" className="tile">
+                <img src={item.thumb} alt={item.title} loading="lazy" />
+                <span>{item.title}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" style={{ background: 'rgba(243,210,201,0.28)' }}>
         <div className="container">
           <div className="section-head">
-            <h2>Recent products</h2>
-            <p>Add our new arrivals to your party items list.</p>
+            <h2>Sample videos</h2>
+            <p>Peek at real styling moments before you book.</p>
           </div>
-          <div className="product-grid">
-            {recent.map((p) => (
-              <ProductCard key={p.id} product={p} />
+          <div className="service-grid">
+            {videoItems.slice(0, 2).map((video) => (
+              <article key={video.id} className="video-card">
+                <div className="video-frame">
+                  <video src={video.src} controls preload="metadata" playsInline />
+                </div>
+                <h3>{video.title}</h3>
+                <p>{video.blurb}</p>
+              </article>
             ))}
           </div>
+          <div className="cta-row" style={{ marginTop: '1.25rem' }}>
+            <Link className="btn btn-outline" to="/videos">
+              Watch more samples
+            </Link>
+          </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>Popular this week</h2>
-            <p>Customer favourites flying out of the studio.</p>
+            <h2>Popular catalog picks</h2>
+            <p>Starting points for setups and hampers — customise colours and messages.</p>
           </div>
-          <div className="product-grid">
-            {popular.map((p) => (
-              <ProductCard key={p.id} product={p} />
+          <div className="catalog-grid">
+            {catalog.slice(0, 4).map((item) => (
+              <Link key={item.id} to={`/catalog/${item.slug}`} className="product-card">
+                <div className="card-media">
+                  <img src={item.image} alt={item.name} loading="lazy" />
+                </div>
+                <h3>{item.name}</h3>
+                <div className="price">From ${item.price}</div>
+              </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <h2>Why choose Luné Parade</h2>
-            <p>Epic parties without the jaw-dropping price tag.</p>
-          </div>
-          <div className="why-grid">
-            <div className="why-item">
-              <h3>Affordability</h3>
-              <p>
-                Handpicked décor at approachable prices so you can style a full
-                room without stretching the budget.
-              </p>
-            </div>
-            <div className="why-item">
-              <h3>High quality</h3>
-              <p>
-                Helium that floats for hours, foil that holds its shape, and
-                custom pieces built for the photo moment.
-              </p>
-            </div>
-            <div className="why-item">
-              <h3>Islandwide delivery</h3>
-              <p>
-                Same-day and next-day options across Singapore, plus studio
-                pickup when you want it sooner.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="faq">
-        <div className="container">
-          <div className="section-head">
-            <h2>Frequently asked questions</h2>
-          </div>
-          <div className="faq">
-            <details open>
-              <summary>Do you offer helium balloons?</summary>
-              <p>Yes — helium balloons are a specialty, available individually or in bouquets.</p>
-            </details>
-            <details>
-              <summary>Can I customise letters or messages?</summary>
-              <p>
-                Many balloons and banners support personalisation. Check the product
-                page for colour and letter options.
-              </p>
-            </details>
-            <details>
-              <summary>How far in advance should I order?</summary>
-              <p>
-                We recommend 3–4 business days for standard courier. Custom and
-                helium deliveries may need a little more lead time.
-              </p>
-            </details>
-            <details>
-              <summary>Do you deliver across Singapore?</summary>
-              <p>
-                Yes, islandwide. Some restricted areas may need a nearby drop-off
-                point or a small surcharge.
-              </p>
-            </details>
           </div>
         </div>
       </section>

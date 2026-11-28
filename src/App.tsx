@@ -1,14 +1,16 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
-import { CartDrawer } from './components/CartDrawer'
-import { PromoModal } from './components/PromoModal'
 import { IconWhatsApp } from './components/Icons'
 import { Home } from './pages/Home'
-import { Shop } from './pages/Shop'
-import { ProductDetail } from './pages/ProductDetail'
-import { Cart } from './pages/Cart'
 import { Gallery } from './pages/Gallery'
+import { Videos } from './pages/Videos'
+import { Occasions } from './pages/Occasions'
+import { Services } from './pages/Services'
+import { Catalog, CatalogDetail } from './pages/Catalog'
+import { About } from './pages/About'
+import { Book } from './pages/Book'
+import { waLink } from './data/site'
 
 export default function App() {
   return (
@@ -17,19 +19,21 @@ export default function App() {
       <main className="main">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/product/:slug" element={<ProductDetail />} />
-          <Route path="/cart" element={<Cart />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/videos" element={<Videos />} />
+          <Route path="/occasions" element={<Occasions />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/catalog" element={<Catalog />} />
+          <Route path="/catalog/:slug" element={<CatalogDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/book" element={<Book />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <Footer />
-      <CartDrawer />
-      <PromoModal />
       <a
         className="wa-fab"
-        href="https://wa.me/6580000000"
+        href={waLink()}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
