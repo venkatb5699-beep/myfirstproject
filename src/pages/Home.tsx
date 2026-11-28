@@ -5,7 +5,6 @@ import {
   occasions,
   services,
   videoItems,
-  waLink,
 } from '../data/site'
 
 export function Home() {
@@ -47,14 +46,6 @@ export function Home() {
             Soft balloon setups, dreamy backdrops and gift-ready hampers —
             made for birthdays, milestones and surprise celebrations.
           </p>
-          <div className="cta-row">
-            <Link className="btn btn-primary" to="/gallery">
-              View gallery
-            </Link>
-            <a className="btn btn-outline" href={waLink()} target="_blank" rel="noreferrer">
-              WhatsApp to book
-            </a>
-          </div>
         </div>
       </section>
 
