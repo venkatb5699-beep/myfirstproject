@@ -4,7 +4,7 @@ export const brand = {
   name: 'Dreamydecors and hampers',
   shortName: 'Dreamydecors',
   tagline: 'Balloon, Flower Decors & Gift Hampers in Singapore',
-  themeName: 'Petal & Jade',
+  themeName: 'Orchid Champagne',
   whatsapp: '+6581500921',
   whatsappDisplay: '+65 8150 0921',
   location: 'Singapore',

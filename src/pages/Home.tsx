@@ -8,22 +8,20 @@ import {
 } from '../data/site'
 
 export function Home() {
+  // Curated hero collage: setups + flower décor + hampers
   const collageIds = [
     'img-1979',
+    'img-5236',
     'img-6035',
     'img-6641',
-    'img-4224',
-    'img-5236',
-    'a76ef204-fed3-4617-891b-184ce3e2e9d1',
+    'img-8024',
+    'img-5883',
     'img-7445',
-    'img-7658',
+    'img-7980',
   ]
   const collage = collageIds
     .map((id) => galleryItems.find((g) => g.id === id))
-    .filter(Boolean)
-    .concat(galleryItems.filter((g) => g.id !== 'bliss-by-jyothi'))
-    .filter((item, index, arr) => item && arr.findIndex((x) => x?.id === item.id) === index)
-    .slice(0, 8) as typeof galleryItems
+    .filter((item): item is (typeof galleryItems)[number] => Boolean(item))
 
   const featured = galleryItems.filter((g) => g.kind === 'setup').slice(0, 8)
   const hamperPreview = galleryItems.filter((g) => g.kind === 'hamper').slice(0, 4)
@@ -58,7 +56,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'rgba(158,185,174,0.16)' }}>
+      <section className="section" style={{ background: 'rgba(215,195,165,0.16)' }}>
         <div className="container">
           <div className="section-head">
             <h2>Browse by occasion</h2>
@@ -126,7 +124,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'rgba(240,213,216,0.22)' }}>
+      <section className="section" style={{ background: 'rgba(232,201,198,0.2)' }}>
         <div className="container">
           <div className="section-head">
             <h2>Sample videos</h2>
