@@ -3,7 +3,7 @@ import mediaManifest from './mediaManifest.json'
 export const brand = {
   name: 'Dreamydecors and hampers',
   shortName: 'Dreamydecors',
-  tagline: 'Petal & Jade celebrations — soft balloon artistry for Singapore',
+  tagline: 'Balloon, Flower Decors & Gift Hampers in Singapore',
   themeName: 'Petal & Jade',
   whatsapp: '+6581500921',
   whatsappDisplay: '+65 8150 0921',

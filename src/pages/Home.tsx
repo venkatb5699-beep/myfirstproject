@@ -41,7 +41,7 @@ export function Home() {
         </div>
         <div className="hero-veil" aria-hidden />
         <div className="hero-copy">
-          <span className="eyebrow">Petal & Jade · Singapore</span>
+          <span className="eyebrow">Balloon, Flower Decors & Gift Hampers</span>
           <h1>Dreamydecors and hampers</h1>
           <p>
             Soft balloon setups, dreamy backdrops and gift-ready hampers —
