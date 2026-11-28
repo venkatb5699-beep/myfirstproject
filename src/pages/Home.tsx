@@ -10,7 +10,6 @@ import {
 
 export function Home() {
   const collageIds = [
-    'bliss-by-jyothi',
     'img-1979',
     'img-6035',
     'img-6641',
@@ -18,11 +17,12 @@ export function Home() {
     'img-5236',
     'a76ef204-fed3-4617-891b-184ce3e2e9d1',
     'img-7445',
+    'img-7658',
   ]
   const collage = collageIds
     .map((id) => galleryItems.find((g) => g.id === id))
     .filter(Boolean)
-    .concat(galleryItems)
+    .concat(galleryItems.filter((g) => g.id !== 'bliss-by-jyothi'))
     .filter((item, index, arr) => item && arr.findIndex((x) => x?.id === item.id) === index)
     .slice(0, 8) as typeof galleryItems
 
@@ -41,21 +41,19 @@ export function Home() {
         </div>
         <div className="hero-veil" aria-hidden />
         <div className="hero-copy">
-          <div className="hero-panel">
-            <span className="eyebrow">Petal & Jade · Singapore</span>
-            <h1>Dreamydecors and hampers</h1>
-            <p>
-              Soft balloon setups, dreamy backdrops and gift-ready hampers —
-              made for birthdays, milestones and surprise celebrations.
-            </p>
-            <div className="cta-row">
-              <Link className="btn btn-primary" to="/gallery">
-                View gallery
-              </Link>
-              <a className="btn btn-outline" href={waLink()} target="_blank" rel="noreferrer">
-                WhatsApp to book
-              </a>
-            </div>
+          <span className="eyebrow">Petal & Jade · Singapore</span>
+          <h1>Dreamydecors and hampers</h1>
+          <p>
+            Soft balloon setups, dreamy backdrops and gift-ready hampers —
+            made for birthdays, milestones and surprise celebrations.
+          </p>
+          <div className="cta-row">
+            <Link className="btn btn-primary" to="/gallery">
+              View gallery
+            </Link>
+            <a className="btn btn-outline" href={waLink()} target="_blank" rel="noreferrer">
+              WhatsApp to book
+            </a>
           </div>
         </div>
       </section>

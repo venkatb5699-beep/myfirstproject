@@ -244,7 +244,7 @@ export const services = [
     priceFrom: 88,
     summary:
       'Custom lettering, colour palettes and keepsake details designed around your celebration.',
-    image: '/media/images/bliss-by-jyothi.jpg',
+      image: '/media/images/img-7445.jpg',
   },
   {
     id: 'event-packages',
@@ -282,7 +282,7 @@ export const catalog = [
     slug: 'sheer-lights-birthday-backdrop',
     name: 'Sheer Lights Birthday Backdrop',
     price: 350,
-    image: '/media/images/bliss-by-jyothi.jpg',
+    image: '/media/images/img-7445.jpg',
     category: 'setups',
     description:
       'Soft sheer curtains, warm lights, balloon garland, neon sign and name letter boxes.',
