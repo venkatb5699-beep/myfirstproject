@@ -96,23 +96,37 @@ h3,
 }
 
 .container {
-  width: min(1160px, calc(100% - 2rem));
+  width: min(1160px, calc(100% - 1.25rem));
   margin-inline: auto;
+}
+
+html,
+body {
+  overflow-x: hidden;
 }
 
 .announce {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  height: var(--announce-h);
+  min-height: var(--announce-h);
   display: grid;
   place-items: center;
-  padding: 0 1rem;
+  padding: 0.45rem 0.85rem;
   background: linear-gradient(90deg, #c48b86, #d7b4a8 48%, #c4a984);
   color: #fff;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 650;
   text-align: center;
+  line-height: 1.3;
+}
+
+.announce-short {
+  display: none;
+}
+
+.announce-full {
+  display: inline;
 }
 
 .header {
@@ -244,24 +258,47 @@ h3,
   width: 100%;
 }
 
+.header-book {
+  min-height: 42px;
+  padding: 0.55rem 0.95rem;
+}
+
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 34;
+  border: 0;
+  background: rgba(58, 47, 44, 0.28);
+}
+
 .mobile-nav {
   display: none;
   position: fixed;
   inset: calc(var(--announce-h) + var(--header-h)) 0 auto;
   z-index: 35;
-  background: rgba(251, 247, 243, 0.97);
+  background: rgba(251, 247, 243, 0.98);
   border-bottom: 1px solid var(--line);
-  padding: 1rem 1.25rem 1.25rem;
-  gap: 0.8rem;
+  padding: 1rem 1.25rem 1.35rem;
+  gap: 0.35rem;
+  max-height: calc(100dvh - var(--announce-h) - var(--header-h));
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mobile-nav.open {
   display: grid;
 }
 
-.mobile-nav a {
+.mobile-nav a:not(.btn) {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  padding: 0.7rem 0.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-nav .btn {
+  margin-top: 0.75rem;
 }
 
 .hero {
@@ -460,9 +497,21 @@ h3,
 
 .chip-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.45rem;
   margin-bottom: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-row .chip {
+  flex: 0 0 auto;
 }
 
 .chip {
@@ -542,8 +591,8 @@ h3,
 
 .wa-fab {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: max(0.85rem, env(safe-area-inset-right));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
   z-index: 45;
   width: 56px;
   height: 56px;
@@ -622,15 +671,84 @@ h3,
 }
 
 @media (max-width: 767px) {
+  :root {
+    --announce-h: 44px;
+    --header-h: 64px;
+  }
+
+  .announce {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .announce-full {
+    display: none;
+  }
+
+  .announce-short {
+    display: inline;
+  }
+
+  .container {
+    width: min(1160px, calc(100% - 1rem));
+  }
+
+  .brand {
+    font-size: 1.2rem;
+  }
+
+  .brand span {
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+  }
+
+  .header-book {
+    padding: 0.45rem 0.7rem;
+    min-width: 42px;
+  }
+
+  .header-book-label {
+    display: none;
+  }
+
+  .section {
+    padding: 2.4rem 0;
+  }
+
+  .section-head h2 {
+    font-size: 1.65rem;
+  }
+
+  .gallery-grid,
+  .catalog-grid,
+  .service-grid,
+  .occasion-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tile span,
+  .tile strong {
+    font-size: 0.78rem;
+  }
+
   .hero {
-    min-height: min(78vh, 680px);
+    min-height: min(72vh, 620px);
   }
 
   .hero-collage {
-    inset: 0.45rem;
-    grid-template-columns: 1.2fr 1fr;
-    grid-template-rows: 1.2fr 1fr 1fr 1fr;
-    gap: 0.35rem;
+    inset: 0.4rem;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: 1.15fr 0.95fr 0.95fr 1fr;
+    gap: 0.32rem;
+  }
+
+  .hero-collage-cell {
+    border-radius: 14px;
   }
 
   .cell-1 { grid-column: 1 / 2; grid-row: 1 / 3; }
@@ -641,6 +759,49 @@ h3,
   .cell-6 { grid-column: 1 / 3; grid-row: 4 / 5; }
   .cell-7,
   .cell-8 { display: none; }
+
+  .video-frame {
+    aspect-ratio: 16 / 11;
+  }
+
+  .cta-row {
+    gap: 0.55rem;
+  }
+
+  .cta-row .btn {
+    flex: 1 1 auto;
+    min-width: min(100%, 10rem);
+  }
+
+  .book-panel,
+  .about-panel,
+  .service-card,
+  .form-card {
+    padding: 1rem;
+  }
+
+  .footer {
+    padding: 2.4rem 0 5.5rem;
+  }
+
+  .wa-fab {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 420px) {
+  .gallery-grid,
+  .catalog-grid,
+  .occasion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tile,
+  .occasion-grid .tile {
+    aspect-ratio: 5 / 4;
+    min-height: 0;
+  }
 }
 
 @media (min-width: 768px) {
